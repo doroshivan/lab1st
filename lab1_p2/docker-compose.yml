@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  users-service:
+    container_name: user-profile-service-03
+    build: ./users
+    environment:
+      - STUDENT_N=3
+    ports:
+      - "8003:8000"
+    networks:
+      - lab-network
+
+  notify-service:
+    container_name: notification-service-03
+    build: ./notify
+    environment:
+      - STUDENT_N=3
+    ports:
+      - "9003:8000"
+    depends_on:
+      - users-service
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
