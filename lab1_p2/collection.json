@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Lab1_Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Status is 200 or 201\", function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+          "});",
+          "",
+          "pm.test(\"Response contains student_id 3\", function () {",
+          "    var jsonData = pm.response.json();",
+          "    pm.expect(jsonData.student_id).to.eql(3);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Get User 301 Contact",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8003/users/301/contact",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8003",
+          "path": ["users", "301", "contact"]
+        }
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"+380934445566\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8003/users",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8003",
+          "path": ["users"]
+        }
+      }
+    },
+    {
+      "name": "Send Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 301,\n  \"message\": \"Test alert\",\n  \"channel\": \"email\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9003/send-alert",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9003",
+          "path": ["send-alert"]
+        }
+      }
+    },
+    {
+      "name": "Get Notification History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9003/history",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9003",
+          "path": ["history"]
+        }
+      }
+    }
+  ]
+}
